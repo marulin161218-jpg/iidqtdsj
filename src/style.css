@@ -43,9 +43,9 @@ main{display:grid;gap:24px;align-items:start;grid-template-columns:minmax(0,1.62
 .disc-label{position:relative;display:grid;place-items:center;width:41%;height:41%;border-radius:50%;color:var(--ink);background:radial-gradient(circle at 32% 26%,var(--amber-soft),var(--amber) 58%,#b45c26);box-shadow:0 0 0 5px rgba(16,11,7,.92)}
 .disc-side{font-size:clamp(1.7rem,6vw,2rem);font-weight:800;line-height:1}
 .spindle{position:absolute;width:8px;height:8px;border-radius:50%;background:#0b0704;box-shadow:inset 0 0 0 1px rgba(245,233,219,.4)}
-.tonearm{position:absolute;top:9%;right:1%;width:46%;height:7px;border-radius:999px;background:linear-gradient(90deg,#6a5340,#d0bda9);transform-origin:calc(100% - 7px) 50%;transform:rotate(-34deg);transition:transform .85s var(--ease);box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.tonearm{position:absolute;top:9%;right:1%;width:46%;height:7px;border-radius:999px;background:linear-gradient(90deg,#6a5340,#d0bda9);transform-origin:calc(100% - 7px) 50%;transform:rotate(22deg);transition:transform .85s var(--ease);box-shadow:0 6px 16px rgba(0,0,0,.55)}
 .tonearm::before{content:'';position:absolute;right:-11px;top:-10px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#7a6149,#2f2117)}
-.deck.is-playing .tonearm{transform:rotate(12deg)}
+.deck.is-playing .tonearm{transform:rotate(-14deg)}
 
 /* now playing panel */
 .status-empty{margin:0;max-width:44ch;color:var(--muted)}

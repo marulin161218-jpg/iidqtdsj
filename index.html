@@ -20,7 +20,7 @@
 
 <main id="main-content" tabindex="-1">
   <section class="card deck" aria-labelledby="now-playing-title" data-deck>
-    <h2 id="now-playing-title" class="section-title">Now Playing</h2>
+    <h2 id="now-playing-title" class="section-title" lang="en">Now Playing</h2>
 
     <div class="turntable">
       <div class="disc">
@@ -39,13 +39,13 @@
         <p class="album" data-album></p>
         <p class="chips">
           <span class="chip chip-side" data-flip-target>
-            <span class="chip-word">Side</span> <span data-side>A</span>
+            <span class="chip-word" lang="en">Side</span> <span data-side>A</span>
           </span>
           <span class="chip"><span data-flips>0</span> flip</span>
         </p>
         <p class="clock">
           <span class="clock-label">Waktu berjalan</span>
-          <span class="timer" data-timer>0:00</span>
+          <span class="timer" role="timer" data-timer>0:00</span>
         </p>
       </div>
 
@@ -55,9 +55,9 @@
           spellcheck="false" placeholder="Kind of Blue" aria-invalid="false"
           aria-describedby="album-hint album-error" />
         <p id="album-hint" class="hint">Tekan Enter atau tombol Play untuk menjalankan timer.</p>
-        <p id="album-error" class="error" data-error hidden></p>
+        <p id="album-error" class="error" role="alert" data-error hidden></p>
 
-        <div class="controls" data-controls>
+        <div class="controls" data-controls lang="en">
           <button type="submit" class="btn btn-primary" data-play>Play</button>
           <button type="button" class="btn" data-flip aria-disabled="true">Flip</button>
           <button type="button" class="btn" data-done aria-disabled="true">Done</button>
@@ -67,7 +67,7 @@
   </section>
 
   <section class="card" aria-labelledby="recent-title">
-    <h2 id="recent-title" class="section-title">Recent Plays</h2>
+    <h2 id="recent-title" class="section-title" lang="en">Recent Plays</h2>
     <p class="note">Hanya 5 record terakhir, dan hanya untuk sesi ini. Refresh halaman akan mengosongkan daftar.</p>
     <p class="status-empty" data-recent-empty>Belum ada riwayat putar di sesi ini.</p>
     <ol class="recent-list" data-recent hidden></ol>

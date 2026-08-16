@@ -99,8 +99,9 @@ function render(state: AppState): void {
   setAvailability(flipBtn, playing, NEEDS_PLAY);
   setAvailability(doneBtn, playing, NEEDS_PLAY);
 
-  errorEl.textContent = state.error;
+  // Unhide first: role="alert" only announces changes made while visible.
   errorEl.hidden = state.error === '';
+  errorEl.textContent = state.error;
   input.setAttribute('aria-invalid', state.error === '' ? 'false' : 'true');
 
   renderRecent(state.recent);
@@ -121,7 +122,10 @@ function guard(action: () => void): void {
 }
 
 function announce(message: string): void {
-  if (message) liveRegion.textContent = message;
+  if (!message) return;
+  // Clear first so repeating the same sentence still re-announces.
+  liveRegion.textContent = '';
+  window.setTimeout(() => { liveRegion.textContent = message; }, 50);
 }
 
 function playFlipAnimation(): void {
@@ -172,6 +176,10 @@ document.addEventListener('visibilitychange', () => {
   if (!document.hidden) paintTimer();
 });
 window.addEventListener('pagehide', stopTicking);
+window.addEventListener('beforeunload', (event) => {
+  // Nothing is persisted: warn before a reload discards the session.
+  if (getState().nowPlaying) event.preventDefault();
+});
 
 subscribe((state) => {
   render(state);
