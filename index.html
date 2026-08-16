@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<title>Vinyl Record Side Flipper</title>
+<meta name="description" content="Lacak sisi piringan vinyl yang diputar, dengan timer dan riwayat 5 record terakhir." />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+<header class="masthead">
+  <h1 class="wordmark">Side<span>Flipper</span></h1>
+  <p class="tagline">Lacak sisi piringan yang sedang berputar, tanpa tebak-tebakan.</p>
+</header>
+
+<main id="main-content" tabindex="-1">
+  <section class="card deck" aria-labelledby="now-playing-title" data-deck>
+    <h2 id="now-playing-title" class="section-title">Now Playing</h2>
+
+    <div class="turntable">
+      <div class="disc">
+        <span class="disc-label" data-flip-target>
+          <span class="disc-side" data-letter>A</span>
+        </span>
+        <span class="spindle"></span>
+      </div>
+      <span class="tonearm"></span>
+    </div>
+
+    <div class="panel">
+      <p class="status-empty" data-empty>Belum ada yang diputar. Masukkan nama album lalu tekan Play untuk mulai.</p>
+
+      <div data-live hidden>
+        <p class="album" data-album></p>
+        <p class="chips">
+          <span class="chip chip-side" data-flip-target>
+            <span class="chip-word">Side</span> <span data-side>A</span>
+          </span>
+          <span class="chip"><span data-flips>0</span> flip</span>
+        </p>
+        <p class="clock">
+          <span class="clock-label">Waktu berjalan</span>
+          <span class="timer" data-timer>0:00</span>
+        </p>
+      </div>
+
+      <form class="album-form" data-form novalidate>
+        <label for="album">Nama album</label>
+        <input id="album" name="album" type="text" maxlength="60" autocomplete="off"
+          spellcheck="false" placeholder="Kind of Blue" aria-invalid="false"
+          aria-describedby="album-hint album-error" />
+        <p id="album-hint" class="hint">Tekan Enter atau tombol Play untuk menjalankan timer.</p>
+        <p id="album-error" class="error" data-error hidden></p>
+
+        <div class="controls" data-controls>
+          <button type="submit" class="btn btn-primary" data-play>Play</button>
+          <button type="button" class="btn" data-flip aria-disabled="true">Flip</button>
+          <button type="button" class="btn" data-done aria-disabled="true">Done</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="recent-title">
+    <h2 id="recent-title" class="section-title">Recent Plays</h2>
+    <p class="note">Hanya 5 record terakhir, dan hanya untuk sesi ini. Refresh halaman akan mengosongkan daftar.</p>
+    <p class="status-empty" data-recent-empty>Belum ada riwayat putar di sesi ini.</p>
+    <ol class="recent-list" data-recent hidden></ol>
+  </section>
+</main>
+
+<template id="recent-item">
+  <li class="recent-item">
+    <span class="recent-name"></span>
+    <span class="recent-flips"><span class="recent-flips-num"></span> flip</span>
+  </li>
+</template>
+
+<p id="live-region" class="sr-only" aria-live="polite"></p>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

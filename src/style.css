@@ -1,0 +1,106 @@
+/* Warm-retro turntable theme, dark-only per brief. One accent: amber.
+   Radius: surfaces 22px, interactive pill. One rule per line to save bytes. */
+
+:root {
+  --wood:#1a110a; --ink:#120c07; --cream:#f5e9db; --muted:#c2ab92;
+  --amber:#d97535; --amber-soft:#e8934a; --danger:#f08a6f;
+  --line:rgba(245,233,219,.13); --shadow:0 26px 60px rgba(9,5,2,.55);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--wood);color:var(--cream);padding:clamp(20px,4vw,46px) clamp(16px,4vw,32px) 64px;font:16px/1.55 'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* Lamp glow and film grain: fixed, inert, never painted on a scrolling layer. */
+body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none}
+body::before{z-index:-2;background:radial-gradient(70rem 45rem at 8% -12%,rgba(217,117,53,.22),rgba(217,117,53,0) 62%)}
+body::after{z-index:-1;opacity:.3;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* accessibility utilities */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link{position:fixed;top:12px;left:12px;z-index:20;transform:translateY(-160%);padding:12px 20px;border-radius:999px;background:var(--amber);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
+.skip-link:focus-visible{transform:translateY(0)}
+:where(a,button,input,[tabindex]):focus-visible{outline:2px solid var(--amber-soft);outline-offset:3px;border-radius:999px}
+#main-content:focus{outline:none}
+
+/* shell */
+.masthead,main{width:min(1120px,100%);margin-inline:auto}
+.masthead{margin-bottom:clamp(22px,3vw,34px)}
+.wordmark{margin:0;font-size:clamp(1.6rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.035em}
+.wordmark span{color:var(--amber-soft)}
+.tagline{margin:4px 0 0;max-width:46ch;color:var(--muted)}
+main{display:grid;gap:24px;align-items:start;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+.card{padding:clamp(20px,2.6vw,30px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(158deg,rgba(61,40,23,.94),rgba(37,25,16,.94));box-shadow:var(--shadow),inset 0 1px 0 rgba(255,226,194,.08)}
+.section-title{margin:0 0 2px;font-size:1.02rem;font-weight:600;color:var(--muted)}
+
+/* turntable */
+.deck{display:grid;gap:20px clamp(20px,3vw,34px);grid-template-columns:minmax(0,236px) minmax(0,1fr);grid-template-areas:'title title' 'art panel'}
+.deck .section-title{grid-area:title}
+.panel{grid-area:panel}
+.turntable{grid-area:art;position:relative;display:grid;place-items:center;width:100%;max-width:236px;aspect-ratio:1;margin-inline:auto;border-radius:50%;background:radial-gradient(circle at 38% 30%,#3a2718,#1c1209 74%);box-shadow:inset 0 0 0 1px rgba(245,233,219,.09),inset 0 0 34px rgba(0,0,0,.6),0 18px 44px rgba(8,4,2,.6)}
+.disc{position:relative;display:grid;place-items:center;width:87%;height:87%;border-radius:50%;background:radial-gradient(circle at 50% 50%,#241811 0 26%,#100b07 27% 100%);box-shadow:inset 0 0 36px rgba(0,0,0,.9)}
+/* Grooves and sheen spin on their own layer, so the label never blurs. */
+.disc::before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,235,212,.055) 0 1px,transparent 1px 5px),conic-gradient(from 200deg,rgba(255,255,255,.11),transparent 20%,rgba(255,255,255,.05) 46%,transparent 68%,rgba(255,255,255,.1))}
+.disc-label{position:relative;display:grid;place-items:center;width:41%;height:41%;border-radius:50%;color:var(--ink);background:radial-gradient(circle at 32% 26%,var(--amber-soft),var(--amber) 58%,#b45c26);box-shadow:0 0 0 5px rgba(16,11,7,.92)}
+.disc-side{font-size:clamp(1.7rem,6vw,2rem);font-weight:800;line-height:1}
+.spindle{position:absolute;width:8px;height:8px;border-radius:50%;background:#0b0704;box-shadow:inset 0 0 0 1px rgba(245,233,219,.4)}
+.tonearm{position:absolute;top:9%;right:1%;width:46%;height:7px;border-radius:999px;background:linear-gradient(90deg,#6a5340,#d0bda9);transform-origin:calc(100% - 7px) 50%;transform:rotate(-34deg);transition:transform .85s var(--ease);box-shadow:0 6px 16px rgba(0,0,0,.55)}
+.tonearm::before{content:'';position:absolute;right:-11px;top:-10px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#7a6149,#2f2117)}
+.deck.is-playing .tonearm{transform:rotate(12deg)}
+
+/* now playing panel */
+.status-empty{margin:0;max-width:44ch;color:var(--muted)}
+.album{margin:0;overflow-wrap:anywhere;font-weight:700;letter-spacing:-.02em;font-size:clamp(1.3rem,2.6vw,1.65rem)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{padding:5px 14px;border:1px solid var(--line);border-radius:999px;font-size:.9rem;color:var(--muted)}
+.chip-side{border-color:rgba(232,147,74,.42);background:rgba(217,117,53,.14);color:var(--amber-soft);font-weight:700}
+.chip-word{color:var(--cream);font-weight:500}
+.clock{display:flex;flex-direction:column;margin:14px 0 0}
+.clock-label{font-size:.85rem;color:var(--muted)}
+.timer{font-family:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:clamp(2.6rem,8vw,3.7rem);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.05}
+
+/* form and controls */
+.album-form{display:grid;gap:8px;margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+.album-form label{font-size:.9rem;font-weight:600}
+#album{width:100%;padding:13px 20px;font:inherit;color:var(--cream);border:1px solid var(--line);border-radius:999px;background:rgba(14,9,5,.62)}
+#album::placeholder{color:#9d8770}
+#album:read-only{opacity:.6;cursor:not-allowed}
+#album[aria-invalid='true']{border-color:var(--danger)}
+.hint,.note{margin:0;font-size:.85rem;color:var(--muted)}
+.note{margin:2px 0 14px;max-width:42ch}
+.error{margin:0;font-size:.88rem;font-weight:600;color:var(--danger)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.controls.is-busy{pointer-events:none}
+.btn{flex:1 1 auto;min-width:104px;padding:13px 24px;cursor:pointer;border:1px solid var(--line);border-radius:999px;background:rgba(245,233,219,.05);color:var(--cream);font:inherit;font-weight:600;white-space:nowrap;transition:transform .16s var(--ease),background-color .16s var(--ease),border-color .16s var(--ease)}
+.btn:hover{background:rgba(245,233,219,.11);border-color:rgba(245,233,219,.28)}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn-primary{border-color:transparent;background:var(--amber);color:var(--ink);font-weight:700}
+.btn-primary:hover{background:var(--amber-soft)}
+.btn[aria-disabled='true']{opacity:.45;cursor:not-allowed;transform:none}
+.btn[aria-disabled='true']:hover{background:rgba(245,233,219,.05);border-color:var(--line)}
+.btn-primary[aria-disabled='true']:hover{background:var(--amber)}
+
+/* recent plays */
+.recent-list{margin:0;padding:0;list-style:none}
+.recent-item{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.recent-item:last-child{border-bottom:0;padding-bottom:0}
+.recent-name{font-weight:600;overflow-wrap:anywhere}
+.recent-flips{flex:none;font-family:'DM Mono',ui-monospace,monospace;font-size:.85rem;color:var(--amber-soft)}
+
+/* motion: spin = playing, flip = side change, rise = new entry */
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes flip-y{45%{transform:perspective(700px) rotateY(90deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(-8px)}}
+@media (prefers-reduced-motion:no-preference){
+  .deck.is-playing .disc::before{animation:spin 2.6s linear infinite}
+  .is-flipping{animation:flip-y .52s var(--ease)}
+  .recent-item.is-new{animation:rise .45s var(--ease)}
+}
+@media (prefers-reduced-motion:reduce){.tonearm{transition:none}}
+
+/* responsive */
+@media (max-width:1000px){main{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){
+  .deck{grid-template-columns:minmax(0,1fr);grid-template-areas:'title' 'art' 'panel'}
+  .turntable{max-width:208px}
+  .btn{flex:1 1 100%}
+}
